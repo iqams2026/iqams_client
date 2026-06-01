@@ -257,6 +257,10 @@ Do not:
 - Introduce new architectural patterns without justification
 - Hardcode permissions
 - Bypass guideline documents
+- Import Prisma Client
+- Connect directly to a database
+- Execute SQL from the frontend
+- Bypass backend APIs
 
 ---
 

@@ -433,6 +433,24 @@ Never rely on frontend checks for security.
 
 ---
 
+# Backend Communication Rule
+
+The frontend communicates exclusively through HTTP APIs.
+
+Allowed:
+
+- Axios
+- Backend REST APIs
+
+Not Allowed:
+
+- Prisma Client
+- Direct database connections
+- Raw SQL
+- Database SDKs
+
+The frontend must never import Prisma packages.
+
 # AI Agent Rules
 
 Before creating a new API integration:

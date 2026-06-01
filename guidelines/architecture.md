@@ -128,7 +128,7 @@ src/
 └── utils/
 ```
 
----
+## The above Folder structure is just an example, only the actual feature list may differ.
 
 # Route Organization
 
@@ -560,6 +560,45 @@ Shared
 Never the reverse.
 
 ---
+
+# Database Access Policy
+
+The frontend must never access the database directly.
+
+The frontend does not communicate with:
+
+- PostgreSQL
+- Prisma
+- Database clients
+- ORM instances
+
+All data access must occur through backend APIs.
+
+Required flow:
+
+Frontend
+↓
+API
+↓
+Backend
+↓
+Prisma
+↓
+Database
+
+Forbidden:
+
+Frontend
+↓
+Prisma
+↓
+Database
+
+Forbidden:
+
+Frontend
+↓
+Database
 
 # AI Agent Rules
 
