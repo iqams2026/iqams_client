@@ -5,6 +5,7 @@ type LoginResponse = {
   success: boolean;
   data?: {
     user: {
+      apiAccessToken: string;
       id: string;
       email: string;
       name: string;
@@ -52,6 +53,7 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, user }) {
       if (user) {
+        token.apiAccessToken = user.apiAccessToken;
         token.id = user.id;
         token.role = user.role;
       }
@@ -59,6 +61,8 @@ export const authOptions: NextAuthOptions = {
       return token;
     },
     async session({ session, token }) {
+      session.apiAccessToken = token.apiAccessToken;
+
       if (session.user) {
         session.user.id = token.id;
         session.user.role = token.role;

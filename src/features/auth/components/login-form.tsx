@@ -1,7 +1,7 @@
 "use client";
 
 import { GraduationCap, Shield, UserCog, Users } from "lucide-react";
-import { signIn } from "next-auth/react";
+import { getSession, signIn } from "next-auth/react";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 
@@ -39,6 +39,14 @@ const accessRoles: AccessRole[] = [
   },
 ];
 
+function getDashboardPath(role?: string) {
+  if (role === "IQAC") {
+    return "/iqac-dashboard";
+  }
+
+  return "/dashboard";
+}
+
 export function LoginForm() {
   const [selectedRole, setSelectedRole] = useState("administrator");
   const [email, setEmail] = useState("");
@@ -55,7 +63,6 @@ export function LoginForm() {
       email,
       password,
       redirect: false,
-      callbackUrl: "/dashboard",
     });
 
     setIsSubmitting(false);
@@ -65,7 +72,9 @@ export function LoginForm() {
       return;
     }
 
-    window.location.href = result?.url ?? "/dashboard";
+    const session = await getSession();
+
+    window.location.href = getDashboardPath(session?.user.role);
   }
 
   return (

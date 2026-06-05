@@ -1,3 +1,4 @@
+# Feature Created by Soumita Gupta
 # IQAMS Login System
 
 ## Overview
@@ -20,8 +21,9 @@ POST http://localhost:5000/api/v1/auth/login
 ```
 
 5. The backend validates the credentials against the `User` table.
-6. NextAuth stores the authenticated user in a JWT session.
-7. The user is redirected to:
+6. The backend returns the authenticated user and an API access token for protected backend requests.
+7. NextAuth stores the authenticated user and API access token in a JWT session.
+8. The user is redirected to:
 
 ```txt
 /dashboard?role=<selected-role>
@@ -68,6 +70,7 @@ Create or update `server/.env`:
 ```env
 DATABASE_URL=postgresql://user:password@localhost:5432/iqams
 CLIENT_URL=http://localhost:3000
+API_TOKEN_SECRET=your-generated-api-token-secret
 ```
 
 `SQL_DATABASE` is still accepted by the server as a fallback, but

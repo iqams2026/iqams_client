@@ -1,25 +1,18 @@
 import {
   Activity,
   AlertTriangle,
-  BarChart3,
-  Bell,
-  Building2,
   CalendarClock,
   CheckCircle2,
-  ClipboardCheck,
   FileText,
   GraduationCap,
-  LayoutDashboard,
-  Search,
-  Settings,
   ShieldCheck,
   Users,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
 import { authOptions } from "@/auth";
+import { AdminShell } from "@/components/shared/admin-shell";
 
 const metrics = [
   {
@@ -76,20 +69,6 @@ const departments = [
   ["Civil", "88%", "Complete"],
 ];
 
-const navigationItems: Array<{
-  icon: LucideIcon;
-  label: string;
-  active: boolean;
-}> = [
-  { icon: LayoutDashboard, label: "Dashboard", active: true },
-  { icon: Building2, label: "Institutions", active: false },
-  { icon: GraduationCap, label: "Programs", active: false },
-  { icon: ClipboardCheck, label: "Accreditation", active: false },
-  { icon: Users, label: "Users", active: false },
-  { icon: BarChart3, label: "Reports", active: false },
-  { icon: Settings, label: "Settings", active: false },
-];
-
 export default async function AdminDashboardPage() {
   const session = await getServerSession(authOptions);
 
@@ -97,65 +76,19 @@ export default async function AdminDashboardPage() {
     redirect("/login");
   }
 
+  if (session.user.role === "IQAC") {
+    redirect("/iqac-dashboard");
+  }
+
+  if (session.user.role !== "ADMINISTRATOR") {
+    redirect("/login");
+  }
+
   return (
-    <main className="min-h-screen bg-[#eef3f7] text-[#172033]">
-      <aside className="fixed inset-y-0 left-0 hidden w-72 border-r border-[#d8e0ea] bg-white lg:block">
-        <div className="flex h-20 items-center gap-3 border-b border-[#e4eaf0] px-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#1d4ed8] text-xl font-bold text-white">
-            I
-          </div>
-          <div>
-            <p className="text-lg font-bold">IQAMS</p>
-            <p className="text-sm text-[#667085]">Admin Console</p>
-          </div>
-        </div>
-
-        <nav className="space-y-1 px-4 py-6">
-          {navigationItems.map(({ icon: Icon, label, active }) => (
-            <button
-              className={[
-                "flex h-11 w-full items-center gap-3 rounded-md px-3 text-left text-sm font-semibold transition",
-                active
-                  ? "bg-[#1d4ed8] text-white"
-                  : "text-[#465366] hover:bg-[#eef3f7]",
-              ].join(" ")}
-              key={label}
-              type="button"
-            >
-              <Icon className="h-5 w-5" />
-              {label}
-            </button>
-          ))}
-        </nav>
-      </aside>
-
-      <section className="lg:pl-72">
-        <header className="sticky top-0 z-10 border-b border-[#d8e0ea] bg-white/95 backdrop-blur">
-          <div className="flex h-20 items-center justify-between gap-4 px-5 sm:px-8">
-            <div>
-              <h1 className="text-2xl font-bold tracking-normal">
-                Admin Dashboard
-              </h1>
-              <p className="text-sm text-[#667085]">
-                Welcome back, {session.user?.name ?? "Administrator"}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="hidden h-11 w-80 items-center gap-2 rounded-md border border-[#d8e0ea] bg-[#f8fafc] px-3 md:flex">
-                <Search className="h-4 w-4 text-[#667085]" />
-                <span className="text-sm text-[#667085]">Search records</span>
-              </div>
-              <button
-                aria-label="Notifications"
-                className="flex h-11 w-11 items-center justify-center rounded-md border border-[#d8e0ea] bg-white text-[#344054]"
-                type="button"
-              >
-                <Bell className="h-5 w-5" />
-              </button>
-            </div>
-          </div>
-        </header>
-
+    <AdminShell
+      title="Admin Dashboard"
+      userName={session.user?.name ?? "Administrator"}
+    >
         <div className="px-5 py-6 sm:px-8">
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {metrics.map((metric) => {
@@ -292,7 +225,6 @@ export default async function AdminDashboardPage() {
             </div>
           </section>
         </div>
-      </section>
-    </main>
+    </AdminShell>
   );
 }
