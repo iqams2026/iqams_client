@@ -1,11 +1,7 @@
 import {
-  BarChart3,
   CheckCircle2,
-  ClipboardList,
-  FileCheck2,
   FileText,
   GraduationCap,
-  Search,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -13,7 +9,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
 import { authOptions } from "@/auth";
-import { SignOutButton } from "@/components/shared/sign-out-button";
+import { IqacShell } from "@/components/shared/iqac-shell";
 
 const metrics = [
   {
@@ -68,63 +64,11 @@ export default async function IqacDashboardPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#eef3f7] text-[#172033]">
-      <aside className="fixed inset-y-0 left-0 hidden w-72 border-r border-[#d8e0ea] bg-white lg:block">
-        <div className="flex h-20 items-center gap-3 border-b border-[#e4eaf0] px-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#047857] text-xl font-bold text-white">
-            Q
-          </div>
-          <div>
-            <p className="text-lg font-bold">IQAMS</p>
-            <p className="text-sm text-[#667085]">IQAC Console</p>
-          </div>
-        </div>
-
-        <nav className="space-y-1 px-4 py-6">
-          {[
-            ["Dashboard", BarChart3],
-            ["SAR Review", FileCheck2],
-            ["Evidence Queue", ClipboardList],
-            ["Compliance", ShieldCheck],
-          ].map(([label, Icon]) => (
-            <div
-              className={[
-                "flex h-11 w-full items-center gap-3 rounded-md px-3 text-sm font-semibold",
-                label === "Dashboard"
-                  ? "bg-[#047857] text-white"
-                  : "text-[#465366]",
-              ].join(" ")}
-              key={label as string}
-            >
-              <Icon className="h-5 w-5" />
-              {label as string}
-            </div>
-          ))}
-        </nav>
-      </aside>
-
-      <section className="lg:pl-72">
-        <header className="sticky top-0 z-10 border-b border-[#d8e0ea] bg-white/95 backdrop-blur">
-          <div className="flex h-20 items-center justify-between gap-4 px-5 sm:px-8">
-            <div>
-              <h1 className="text-2xl font-bold tracking-normal">
-                IQAC Dashboard
-              </h1>
-              <p className="text-sm text-[#667085]">
-                Welcome back, {session.user?.name ?? "IQAC User"}
-              </p>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="hidden h-11 w-80 items-center gap-2 rounded-md border border-[#d8e0ea] bg-[#f8fafc] px-3 md:flex">
-                <Search className="h-4 w-4 text-[#667085]" />
-                <span className="text-sm text-[#667085]">Search reviews</span>
-              </div>
-              <SignOutButton />
-            </div>
-          </div>
-        </header>
-
-        <div className="px-5 py-6 sm:px-8">
+    <IqacShell
+      title="IQAC Dashboard"
+      userName={session.user?.name ?? "IQAC User"}
+    >
+      <div className="px-5 py-6 sm:px-8">
           <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {metrics.map((metric) => {
               const Icon = metric.icon;
@@ -191,8 +135,7 @@ export default async function IqacDashboardPage() {
               </div>
             </section>
           </section>
-        </div>
-      </section>
-    </main>
+      </div>
+    </IqacShell>
   );
 }

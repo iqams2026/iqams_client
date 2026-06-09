@@ -22,12 +22,14 @@ export const authOptions: NextAuthOptions = {
       credentials: {
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
+        role: { label: "Role", type: "text" },
       },
       async authorize(credentials) {
         const email = credentials?.email;
         const password = credentials?.password;
+        const role = credentials?.role;
 
-        if (!email || !password) {
+        if (!email || !password || !role) {
           return null;
         }
 
@@ -37,13 +39,13 @@ export const authOptions: NextAuthOptions = {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email, password }),
+          body: JSON.stringify({ email, password, role }),
         });
 
         const result = (await response.json()) as LoginResponse;
 
         if (!response.ok || !result.success || !result.data?.user) {
-          return null;
+          throw new Error(result.message ?? "Invalid email or password");
         }
 
         return result.data.user;

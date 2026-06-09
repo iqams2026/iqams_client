@@ -1,12 +1,13 @@
 "use client";
 
 import { GraduationCap, Shield, UserCog, Users } from "lucide-react";
+import Link from "next/link";
 import { getSession, signIn } from "next-auth/react";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 
 type AccessRole = {
-  id: string;
+  id: "ADMINISTRATOR" | "IQAC" | "HOD" | "FACULTY";
   title: string;
   description: string;
   icon: ComponentType<SVGProps<SVGSVGElement>>;
@@ -14,25 +15,25 @@ type AccessRole = {
 
 const accessRoles: AccessRole[] = [
   {
-    id: "administrator",
+    id: "ADMINISTRATOR",
     title: "Administrator",
     description: "System settings & user coordination",
     icon: Shield,
   },
   {
-    id: "iqac",
+    id: "IQAC",
     title: "IQAC",
     description: "Quality assurance & accreditation",
     icon: UserCog,
   },
   {
-    id: "hod",
+    id: "HOD",
     title: "HOD",
     description: "Departmental oversight & management",
     icon: Users,
   },
   {
-    id: "faculty",
+    id: "FACULTY",
     title: "Faculty",
     description: "Academic records & assessment",
     icon: GraduationCap,
@@ -48,7 +49,9 @@ function getDashboardPath(role?: string) {
 }
 
 export function LoginForm() {
-  const [selectedRole, setSelectedRole] = useState("administrator");
+  const [selectedRole, setSelectedRole] = useState<AccessRole["id"]>(
+    "ADMINISTRATOR",
+  );
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -63,12 +66,13 @@ export function LoginForm() {
       email,
       password,
       redirect: false,
+      role: selectedRole,
     });
 
     setIsSubmitting(false);
 
     if (result?.error) {
-      setError("Invalid email or password");
+      setError(result.error);
       return;
     }
 
@@ -165,6 +169,15 @@ export function LoginForm() {
             value={password}
           />
         </label>
+
+        <div className="flex justify-end">
+          <Link
+            className="text-sm font-semibold text-[#513cff] transition hover:text-[#432fe0]"
+            href="/forgot-password"
+          >
+            Forgot password?
+          </Link>
+        </div>
 
         {error ? (
           <p className="text-sm font-medium text-red-600" role="alert">
