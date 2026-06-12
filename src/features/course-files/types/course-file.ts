@@ -1,0 +1,61 @@
+export type CourseFile = {
+  academicYearId: string | null;
+  assessmentPlan: string | null;
+  coPoMapping: string | null;
+  courseContent: string | null;
+  courseId: string;
+  courseInstructorDetails: string | null;
+  courseObjectives: string | null;
+  courseOutcomes: string | null;
+  createdAt: string;
+  externalResultAnalysis: string | null;
+  id: string;
+  internalResultAnalysis: string | null;
+  labPrograms: string | null;
+  lectureNotes: string | null;
+  lessonPlan: string | null;
+  markSheet: string | null;
+  prerequisites: string | null;
+  sampleAnswerPapers: string | null;
+  schemeAndSolutions: string | null;
+  studentList: string | null;
+  syllabus: string | null;
+  syllabusCopy: string | null;
+  teachingMethods: string | null;
+  testPapers: string | null;
+  timetable: string | null;
+  universityQuestionPapers: string | null;
+  updatedAt: string;
+};
+
+export type UpsertCourseFileRequest = {
+  academicYearId?: string;
+  assessmentPlan?: string;
+  coPoMapping?: string;
+  courseContent?: string;
+  courseId: string;
+  courseInstructorDetails?: string;
+  courseObjectives?: string;
+  courseOutcomes?: string;
+  externalResultAnalysis?: string;
+  internalResultAnalysis?: string;
+  labPrograms?: string;
+  lectureNotes?: string;
+  lessonPlan?: string;
+  markSheet?: string;
+  prerequisites?: string;
+  sampleAnswerPapers?: string;
+  schemeAndSolutions?: string;
+  studentList?: string;
+  syllabus?: string;
+  syllabusCopy?: string;
+  teachingMethods?: string;
+  testPapers?: string;
+  timetable?: string;
+  universityQuestionPapers?: string;
+};
+
+export type ApiResourceResponse<TData> = {
+  success: true;
+  data: TData;
+};

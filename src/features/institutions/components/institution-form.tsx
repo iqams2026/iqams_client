@@ -6,6 +6,8 @@ import { CheckCircle2, Mail, Plus } from "lucide-react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
+import { PasswordInput } from "@/components/shared/password-input";
+
 import { useCreateInstitution } from "../hooks/use-create-institution";
 import { useSendIqacOtp } from "../hooks/use-send-iqac-otp";
 import { useVerifyIqacOtp } from "../hooks/use-verify-iqac-otp";
@@ -265,39 +267,21 @@ export function InstitutionForm() {
           ) : null}
         </label>
 
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-[#344054]">
-            Password
-          </span>
-          <input
-            autoComplete="new-password"
-            className="h-11 w-full rounded-md border border-[#d8e0ea] bg-white px-3 text-sm outline-none transition focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
-            type="password"
-            {...register("iqacPassword")}
-          />
-          {errors.iqacPassword ? (
-            <span className="mt-1 block text-sm font-medium text-red-600">
-              {errors.iqacPassword.message}
-            </span>
-          ) : null}
-        </label>
+        <PasswordInput
+          autoComplete="new-password"
+          className="h-11 w-full rounded-md border border-[#d8e0ea] bg-white px-3 text-sm outline-none transition focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
+          error={errors.iqacPassword?.message}
+          label="Password"
+          {...register("iqacPassword")}
+        />
 
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-[#344054]">
-            Confirm Password
-          </span>
-          <input
-            autoComplete="new-password"
-            className="h-11 w-full rounded-md border border-[#d8e0ea] bg-white px-3 text-sm outline-none transition focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
-            type="password"
-            {...register("iqacConfirmPassword")}
-          />
-          {errors.iqacConfirmPassword ? (
-            <span className="mt-1 block text-sm font-medium text-red-600">
-              {errors.iqacConfirmPassword.message}
-            </span>
-          ) : null}
-        </label>
+        <PasswordInput
+          autoComplete="new-password"
+          className="h-11 w-full rounded-md border border-[#d8e0ea] bg-white px-3 text-sm outline-none transition focus:border-[#1d4ed8] focus:ring-2 focus:ring-[#1d4ed8]/20"
+          error={errors.iqacConfirmPassword?.message}
+          label="Confirm Password"
+          {...register("iqacConfirmPassword")}
+        />
 
         <div className="space-y-3 md:col-span-2">
           <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">

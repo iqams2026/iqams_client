@@ -2,14 +2,18 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { isAxiosError } from "axios";
-import { Check, Plus, X } from "lucide-react";
+import { Check, CheckCircle2, Mail, Plus, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import type { Path } from "react-hook-form";
+
+import { PasswordInput } from "@/components/shared/password-input";
 
 import { useCreateHod } from "../hooks/use-create-hod";
 import { useHodDepartments } from "../hooks/use-hod-departments";
+import { useSendHodOtp } from "../hooks/use-send-hod-otp";
 import { useUpdateHod } from "../hooks/use-update-hod";
+import { useVerifyHodOtp } from "../hooks/use-verify-hod-otp";
 import {
   createHodFormSchema,
   type CreateHodFormData,
@@ -36,12 +40,22 @@ export function HodForm({ editingHod, onCancelEdit }: HodFormProps) {
 function CreateHodForm() {
   const createHod = useCreateHod();
   const departmentsQuery = useHodDepartments();
+  const sendHodOtp = useSendHodOtp();
+  const verifyHodOtp = useVerifyHodOtp();
+  const [otp, setOtp] = useState("");
+  const [otpError, setOtpError] = useState("");
   const [saveError, setSaveError] = useState("");
+  const [verifiedEmail, setVerifiedEmail] = useState("");
   const {
+    control,
     formState: { errors },
+    getValues,
     handleSubmit,
     register,
     reset,
+    setError,
+    setValue,
+    trigger,
   } = useForm<CreateHodFormData>({
     defaultValues: {
       address: "",
@@ -50,14 +64,27 @@ function CreateHodForm() {
       email: "",
       employeeCode: "",
       fullName: "",
+      hodOtpVerificationId: "",
       password: "",
       phone: "",
     },
     resolver: zodResolver(createHodFormSchema),
   });
+  const hodEmail = useWatch({
+    control,
+    name: "email",
+  });
 
   async function onSubmit(values: CreateHodFormData) {
     setSaveError("");
+
+    if (values.email !== verifiedEmail) {
+      setValue("hodOtpVerificationId", "");
+      setError("hodOtpVerificationId", {
+        message: "Please verify the current HOD email before saving.",
+      });
+      return;
+    }
 
     try {
       await createHod.mutateAsync(values);
@@ -67,6 +94,53 @@ function CreateHodForm() {
     }
 
     reset();
+    setOtp("");
+    setVerifiedEmail("");
+  }
+
+  async function handleSendOtp() {
+    setOtpError("");
+    const isEmailValid = await trigger("email");
+
+    if (!isEmailValid) {
+      return;
+    }
+
+    setOtp("");
+    setVerifiedEmail("");
+    setValue("hodOtpVerificationId", "");
+
+    try {
+      await sendHodOtp.mutateAsync(getValues("email"));
+    } catch (error) {
+      setOtpError(getHodErrorMessage(error));
+    }
+  }
+
+  async function handleVerifyOtp() {
+    setOtpError("");
+    const isEmailValid = await trigger("email");
+
+    if (!isEmailValid || !otp) {
+      return;
+    }
+
+    let result: { verificationId: string };
+
+    try {
+      result = await verifyHodOtp.mutateAsync({
+        email: getValues("email"),
+        otp,
+      });
+    } catch (error) {
+      setOtpError(getHodErrorMessage(error));
+      return;
+    }
+
+    setValue("hodOtpVerificationId", result.verificationId, {
+      shouldValidate: true,
+    });
+    setVerifiedEmail(getValues("email"));
   }
 
   return (
@@ -88,33 +162,86 @@ function CreateHodForm() {
           register={register}
         />
 
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-[#344054]">
-            Password
-          </span>
-          <input
-            autoComplete="new-password"
-            className={inputClassName}
-            type="password"
-            {...register("password")}
-          />
-          {errors.password ? <FieldError message={errors.password.message} /> : null}
-        </label>
+        <div className="space-y-3 md:col-span-2">
+          <div className="grid gap-3 md:grid-cols-[1fr_auto_auto]">
+            <label className="block">
+              <span className="mb-2 block text-sm font-semibold text-[#344054]">
+                Email OTP
+              </span>
+              <input
+                className={inputClassName}
+                inputMode="numeric"
+                maxLength={6}
+                onChange={(event) => setOtp(event.target.value)}
+                placeholder="Enter 6-digit OTP"
+                type="text"
+                value={otp}
+              />
+            </label>
 
-        <label className="block">
-          <span className="mb-2 block text-sm font-semibold text-[#344054]">
-            Confirm Password
-          </span>
-          <input
-            autoComplete="new-password"
-            className={inputClassName}
-            type="password"
-            {...register("confirmPassword")}
-          />
-          {errors.confirmPassword ? (
-            <FieldError message={errors.confirmPassword.message} />
+            <button
+              className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#d8e0ea] bg-white px-4 text-sm font-semibold text-[#344054] transition hover:bg-[#f8fafc] disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={sendHodOtp.isPending}
+              onClick={handleSendOtp}
+              type="button"
+            >
+              <Mail className="h-4 w-4" />
+              {sendHodOtp.isPending ? "Sending..." : "Send OTP"}
+            </button>
+
+            <button
+              className="mt-7 inline-flex h-11 items-center justify-center gap-2 rounded-md border border-[#047857] bg-[#ecfdf5] px-4 text-sm font-semibold text-[#047857] transition hover:bg-[#d1fae5] disabled:cursor-not-allowed disabled:opacity-70"
+              disabled={verifyHodOtp.isPending || otp.length !== 6}
+              onClick={handleVerifyOtp}
+              type="button"
+            >
+              <CheckCircle2 className="h-4 w-4" />
+              {verifyHodOtp.isPending ? "Verifying..." : "Verify OTP"}
+            </button>
+          </div>
+
+          <input type="hidden" {...register("hodOtpVerificationId")} />
+
+          {sendHodOtp.data ? (
+            <p className="text-sm font-medium text-[#047857]">
+              OTP sent to {getValues("email")}.
+            </p>
           ) : null}
-        </label>
+
+          {verifiedEmail && hodEmail === verifiedEmail ? (
+            <p className="text-sm font-medium text-[#047857]">
+              HOD email verified for {verifiedEmail}.
+            </p>
+          ) : null}
+
+          {errors.hodOtpVerificationId ? (
+            <p className="text-sm font-medium text-red-600">
+              {errors.hodOtpVerificationId.message}
+            </p>
+          ) : null}
+
+          {otpError ? (
+            <p className="text-sm font-medium text-red-600" role="alert">
+              {otpError}
+            </p>
+          ) : null}
+        </div>
+
+        <PasswordInput
+          autoComplete="new-password"
+          className={inputClassName}
+          error={errors.password?.message}
+          label="Password"
+          {...register("password")}
+        />
+
+        <PasswordInput
+          autoComplete="new-password"
+          className={inputClassName}
+          error={errors.confirmPassword?.message}
+          label="Confirm Password"
+          {...register("confirmPassword")}
+        />
       </div>
 
       {saveError ? <SaveError message={saveError} /> : null}

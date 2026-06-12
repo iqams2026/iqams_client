@@ -59,8 +59,20 @@ export default async function IqacDashboardPage() {
     redirect("/login");
   }
 
-  if (session.user.role !== "IQAC") {
+  if (session.user.role === "ADMINISTRATOR") {
     redirect("/dashboard");
+  }
+
+  if (session.user.role === "HOD") {
+    redirect("/hod-dashboard");
+  }
+
+  if (session.user.role === "FACULTY") {
+    redirect("/faculty-dashboard");
+  }
+
+  if (session.user.role !== "IQAC") {
+    redirect("/login");
   }
 
   return (

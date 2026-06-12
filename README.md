@@ -1,4 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# IQAMS Frontend
+
+This is the Next.js frontend for the Internal Quality Assurance Management System.
+
+## Password Inputs
+
+All visible password fields use the shared component:
+
+```txt
+src/components/shared/password-input.tsx
+```
+
+The component provides a working eye button for showing and hiding the field value. It preserves native password autocomplete behavior, supports React Hook Form registration, and exposes accessible `Show password` / `Hide password` button labels.
 
 ## Getting Started
 

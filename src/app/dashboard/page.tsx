@@ -80,6 +80,14 @@ export default async function AdminDashboardPage() {
     redirect("/iqac-dashboard");
   }
 
+  if (session.user.role === "HOD") {
+    redirect("/hod-dashboard");
+  }
+
+  if (session.user.role === "FACULTY") {
+    redirect("/faculty-dashboard");
+  }
+
   if (session.user.role !== "ADMINISTRATOR") {
     redirect("/login");
   }

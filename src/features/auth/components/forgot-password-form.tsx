@@ -17,6 +17,8 @@ import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 
+import { PasswordInput } from "@/components/shared/password-input";
+
 import { useResetForgotPassword } from "../hooks/use-reset-forgot-password";
 import { useSendForgotPasswordOtp } from "../hooks/use-send-forgot-password-otp";
 import { useVerifyForgotPasswordOtp } from "../hooks/use-verify-forgot-password-otp";
@@ -335,39 +337,25 @@ export function ForgotPasswordForm() {
             className="space-y-5"
             onSubmit={passwordForm.handleSubmit(handlePasswordSubmit)}
           >
-            <label className="block">
-              <span className="mb-2 block text-base font-semibold text-auth-panel-foreground">
-                New Password
-              </span>
-              <input
-                autoComplete="new-password"
-                className="h-12 w-full rounded-lg border border-border bg-auth-panel px-4 text-base text-auth-panel-foreground outline-none transition focus:border-[#513cff] focus:ring-2 focus:ring-[#513cff]/20"
-                type="password"
-                {...passwordForm.register("newPassword")}
-              />
-              {passwordForm.formState.errors.newPassword ? (
-                <span className="mt-2 block text-sm font-medium text-red-600">
-                  {passwordForm.formState.errors.newPassword.message}
-                </span>
-              ) : null}
-            </label>
+            <PasswordInput
+              autoComplete="new-password"
+              className="h-12 w-full rounded-lg border border-border bg-auth-panel px-4 text-base text-auth-panel-foreground outline-none transition focus:border-[#513cff] focus:ring-2 focus:ring-[#513cff]/20"
+              error={passwordForm.formState.errors.newPassword?.message}
+              errorClassName="mt-2 block text-sm font-medium text-red-600"
+              label="New Password"
+              labelClassName="mb-2 block text-base font-semibold text-auth-panel-foreground"
+              {...passwordForm.register("newPassword")}
+            />
 
-            <label className="block">
-              <span className="mb-2 block text-base font-semibold text-auth-panel-foreground">
-                Confirm Password
-              </span>
-              <input
-                autoComplete="new-password"
-                className="h-12 w-full rounded-lg border border-border bg-auth-panel px-4 text-base text-auth-panel-foreground outline-none transition focus:border-[#513cff] focus:ring-2 focus:ring-[#513cff]/20"
-                type="password"
-                {...passwordForm.register("confirmPassword")}
-              />
-              {passwordForm.formState.errors.confirmPassword ? (
-                <span className="mt-2 block text-sm font-medium text-red-600">
-                  {passwordForm.formState.errors.confirmPassword.message}
-                </span>
-              ) : null}
-            </label>
+            <PasswordInput
+              autoComplete="new-password"
+              className="h-12 w-full rounded-lg border border-border bg-auth-panel px-4 text-base text-auth-panel-foreground outline-none transition focus:border-[#513cff] focus:ring-2 focus:ring-[#513cff]/20"
+              error={passwordForm.formState.errors.confirmPassword?.message}
+              errorClassName="mt-2 block text-sm font-medium text-red-600"
+              label="Confirm Password"
+              labelClassName="mb-2 block text-base font-semibold text-auth-panel-foreground"
+              {...passwordForm.register("confirmPassword")}
+            />
 
             <button
               className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#513cff] px-4 text-base font-semibold text-white transition hover:bg-[#432fe0] disabled:cursor-not-allowed disabled:opacity-70"

@@ -28,6 +28,7 @@ export type CreateHodRequest = {
   email: string;
   employeeCode: string;
   fullName: string;
+  hodOtpVerificationId: string;
   password: string;
   phone: string;
 };

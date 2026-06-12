@@ -6,6 +6,8 @@ import { getSession, signIn } from "next-auth/react";
 import type { ComponentType, SVGProps } from "react";
 import { useState } from "react";
 
+import { PasswordInput } from "@/components/shared/password-input";
+
 type AccessRole = {
   id: "ADMINISTRATOR" | "IQAC" | "HOD" | "FACULTY";
   title: string;
@@ -43,6 +45,14 @@ const accessRoles: AccessRole[] = [
 function getDashboardPath(role?: string) {
   if (role === "IQAC") {
     return "/iqac-dashboard";
+  }
+
+  if (role === "HOD") {
+    return "/hod-dashboard";
+  }
+
+  if (role === "FACULTY") {
+    return "/faculty-dashboard";
   }
 
   return "/dashboard";
@@ -156,19 +166,15 @@ export function LoginForm() {
           />
         </label>
 
-        <label className="block">
-          <span className="mb-2 block text-base font-semibold text-auth-panel-foreground">
-            Password
-          </span>
-          <input
-            autoComplete="current-password"
-            className="h-12 w-full rounded-lg border border-border bg-auth-card px-4 text-base text-auth-panel-foreground outline-none transition focus:border-[#513cff] focus:ring-2 focus:ring-[#513cff]/20"
-            onChange={(event) => setPassword(event.target.value)}
-            required
-            type="password"
-            value={password}
-          />
-        </label>
+        <PasswordInput
+          autoComplete="current-password"
+          className="h-12 w-full rounded-lg border border-border bg-auth-card px-4 text-base text-auth-panel-foreground outline-none transition focus:border-[#513cff] focus:ring-2 focus:ring-[#513cff]/20"
+          label="Password"
+          labelClassName="mb-2 block text-base font-semibold text-auth-panel-foreground"
+          onChange={(event) => setPassword(event.target.value)}
+          required
+          value={password}
+        />
 
         <div className="flex justify-end">
           <Link

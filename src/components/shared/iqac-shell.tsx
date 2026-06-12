@@ -3,6 +3,7 @@
 import {
   BarChart3,
   Building2,
+  CalendarDays,
   ClipboardList,
   FileCheck2,
   Search,
@@ -28,6 +29,7 @@ const navigationItems: Array<{
   label: string;
 }> = [
   { href: "/iqac-dashboard", icon: BarChart3, label: "Dashboard" },
+  { href: "/academic-year", icon: CalendarDays, label: "Academic Year" },
   { href: "/departments", icon: Building2, label: "Departments" },
   { href: "/hods", icon: UserCog, label: "HOD" },
   { href: "/sar-review", icon: FileCheck2, label: "SAR Review" },

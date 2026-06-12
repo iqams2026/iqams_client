@@ -46,6 +46,8 @@ Added IQAC fields:
 - Confirm Password
 - Email OTP
 
+Password and Confirm Password use the shared eye-button password input so the admin can show or hide each value while entering IQAC credentials.
+
 The admin must send and verify an OTP before saving the institution.
 
 After the IQAC user is created, the IQAC user can sign in from the normal login page using the stored email and password. The login flow reads the `User.role` from the database and redirects IQAC users to `/iqac-dashboard`.
@@ -133,6 +135,7 @@ UI behavior:
 - Keep the fields in the same Add Institution form.
 - Disable the submit button while saving.
 - Show validation errors next to each field.
+- Provide a show/hide eye button for each password field.
 - Let the admin send OTP to the IQAC email.
 - Let the admin verify OTP before saving.
 - On success, reset the whole form.

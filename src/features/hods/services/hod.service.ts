@@ -38,6 +38,25 @@ export async function createHod(input: CreateHodRequest) {
   return response.data.data;
 }
 
+export async function sendHodOtp(email: string) {
+  const response = await apiClient.post<ApiResourceResponse<{ expiresAt: string }>>(
+    "/api/v1/hods/send-otp",
+    {
+      email,
+    },
+  );
+
+  return response.data.data;
+}
+
+export async function verifyHodOtp(input: { email: string; otp: string }) {
+  const response = await apiClient.post<
+    ApiResourceResponse<{ verificationId: string }>
+  >("/api/v1/hods/verify-otp", input);
+
+  return response.data.data;
+}
+
 export async function updateHod(input: {
   id: string;
   values: UpdateHodRequest;

@@ -14,6 +14,7 @@ by the Express backend.
 1. The user opens `/login`.
 2. The user selects an access role for the dashboard route.
 3. The user enters email and password.
+   The password field includes an eye button to show or hide the value before submission.
 4. NextAuth calls the backend:
 
 ```txt
@@ -23,10 +24,13 @@ POST http://localhost:5000/api/v1/auth/login
 5. The backend validates the credentials against the `User` table.
 6. The backend returns the authenticated user and an API access token for protected backend requests.
 7. NextAuth stores the authenticated user and API access token in a JWT session.
-8. The user is redirected to:
+8. The user is redirected to the dashboard for the authenticated role:
 
 ```txt
-/dashboard?role=<selected-role>
+ADMINISTRATOR -> /dashboard
+IQAC -> /iqac-dashboard
+HOD -> /hod-dashboard
+FACULTY -> /faculty-dashboard
 ```
 
 ## Important Files
@@ -47,7 +51,14 @@ Defines the NextAuth API route handlers.
 src/features/auth/components/login-form.tsx
 ```
 
-Defines the role selector and email/password form.
+Defines the role selector, email/password form, password visibility button, and
+role-based dashboard redirect.
+
+```txt
+src/components/shared/password-input.tsx
+```
+
+Defines the reusable password input with the working show/hide eye button used by login and account-creation forms.
 
 ```txt
 ../server/src/modules/auth
